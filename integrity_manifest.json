@@ -1,0 +1,281 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "All release files except this index. Names are project-relative.",
+  "files": [
+    {
+      "name": ".pre-commit-config.yaml",
+      "size": 382,
+      "sha256": "aa75c0da3ba558f5b675dc3aab8ccf4b5fecbe2852ed8cd6b2b088e25d24d202"
+    },
+    {
+      "name": "Dockerfile",
+      "size": 230,
+      "sha256": "0b8fe4b86e0b82ac88b039e612518474635128c8f5b2a8ce37c9229bb98a8b0e"
+    },
+    {
+      "name": "NOTICE.txt",
+      "size": 901,
+      "sha256": "eb4c2f9fa358999282e45c740f91a05256ed16110396ca1ed4251b7059647a77"
+    },
+    {
+      "name": "README.md",
+      "size": 2225,
+      "sha256": "3b72c5cbe7234c93dc193ecce527f04836f49dc5b79ad38eb9f25200526fec7f"
+    },
+    {
+      "name": "claim_to_code.json",
+      "size": 32115,
+      "sha256": "f28aa0a5ad3b9b8da6c11372358cc2d9f3fd110610c1ec48bc0ca1899f1ae585"
+    },
+    {
+      "name": "dataset_urls.txt",
+      "size": 115,
+      "sha256": "5bf0aa2cd63511f072bf0569c60adde863a7994184815d6d22f8b7c129809e8e"
+    },
+    {
+      "name": "environment.yml",
+      "size": 242,
+      "sha256": "c21545baab17dc06fb6babe2e941eb6bfe4adf1c5726248afde93a00eff6bb85"
+    },
+    {
+      "name": "pyproject.toml",
+      "size": 525,
+      "sha256": "d40f4491bbfcdbae0a63766b947d6da44407423d4bc39a071fddc47173c2d00c"
+    },
+    {
+      "name": "requirements.txt",
+      "size": 101,
+      "sha256": "b4d00c3f668b8de0b6b14b423b98fec11a7290e2da580d4487c2a1a4cc321c23"
+    },
+    {
+      "name": "study/protocol.json",
+      "size": 4092,
+      "sha256": "50b27332fb2498c9dc392c6b6f6af8099a396f6a4d64bfb6a0806c09cf2407fb"
+    },
+    {
+      "name": "study/screening.yaml",
+      "size": 915,
+      "sha256": "c5874179822a8c9f2b513ba1d1b61458bd1c6161b888e23896e6112a319da1da"
+    },
+    {
+      "name": "telerop/__init__.py",
+      "size": 126,
+      "sha256": "07ec845720b7f240660cab1bd30dc65f100ee372c0da035565b55aeccd2cb0f7"
+    },
+    {
+      "name": "telerop/__main__.py",
+      "size": 12579,
+      "sha256": "adf54054339e5500e4a1cd5e9c3bfc2988f4e7e593de89adba01499c4ddbeed3"
+    },
+    {
+      "name": "telerop/accountant.py",
+      "size": 7056,
+      "sha256": "677903f6acd199e563f40923d29a97c798975dbbe527f41fbf443b9f032e945f"
+    },
+    {
+      "name": "telerop/aggregation.py",
+      "size": 5434,
+      "sha256": "817fbda90d5c8f457307230ead3bf0ecfbcdaacd661b2100b6889556e225ff96"
+    },
+    {
+      "name": "telerop/agreement.py",
+      "size": 6695,
+      "sha256": "4ce5acdb0d30ab298a9f5c1d50c1fb591666559f0f8f9dbbb2524df69403edba"
+    },
+    {
+      "name": "telerop/anatomy.py",
+      "size": 2599,
+      "sha256": "34c42b5f7bf2918c0be49913e73a0c31c9e3c3deca0a600fb518ae27a75e781f"
+    },
+    {
+      "name": "telerop/assessment.py",
+      "size": 3068,
+      "sha256": "1a748bc8fc676a3562b1f52767706697f0b6e95336e6b3016ab8c19da0a3c685"
+    },
+    {
+      "name": "telerop/attribution.py",
+      "size": 3805,
+      "sha256": "f93a5e597d0ff31edecd563e39fcf78c8089c6f94029b47c9fa4560e09ad25e7"
+    },
+    {
+      "name": "telerop/budget_review.py",
+      "size": 4239,
+      "sha256": "379d02e50ba97b5373e71e9f90d8bf2812448609b880292c7d557d3c8aa37992"
+    },
+    {
+      "name": "telerop/calibration.py",
+      "size": 3937,
+      "sha256": "5efe79324d2380b0dcb9b93b16f56fcbdbca5f0ad27491cfd53917903365da93"
+    },
+    {
+      "name": "telerop/campaign.py",
+      "size": 7444,
+      "sha256": "8453bc46da01266bc1985005eb912d92fd3a744eea64798ec24ea8cb1bba6f81"
+    },
+    {
+      "name": "telerop/centerlines.py",
+      "size": 8388,
+      "sha256": "3d682f940dab3d71651fda185e23cc761a1ba65866c735f52b4a7e48d746865d"
+    },
+    {
+      "name": "telerop/cohort.py",
+      "size": 8414,
+      "sha256": "c07274f4c1dbac84a644cd3e6d5735b7234ee07e4fb9c79cb418f288576e991b"
+    },
+    {
+      "name": "telerop/collectives.py",
+      "size": 2606,
+      "sha256": "154263a32cfc988a4a96531dd4333e24c3439c81e8bbcc7146ae83fa8ff8f7a8"
+    },
+    {
+      "name": "telerop/comparisons.py",
+      "size": 7281,
+      "sha256": "f08923a7aab88e61997ebc2436590f154eee4813546d85e1a22f6150ce377dfa"
+    },
+    {
+      "name": "telerop/compression.py",
+      "size": 5441,
+      "sha256": "f4f5cc0495fef09a42b95b37e714ab4922a0ab63d1774b9b0f8f9214269ddd48"
+    },
+    {
+      "name": "telerop/design_limits.py",
+      "size": 5735,
+      "sha256": "f2aa73722567f95375be5cc649faa02bd36065831d3acdcbdc9e7aa78c6f2b4f"
+    },
+    {
+      "name": "telerop/diagnostics.py",
+      "size": 6578,
+      "sha256": "96f8b98306fb2654f51a58265b32c5020f079210a6235653dc3b1fa1078dd867"
+    },
+    {
+      "name": "telerop/enrollment.py",
+      "size": 3003,
+      "sha256": "c4158f91949cdd5d47a4f8a652e8a5efd444b38bd0ffdeb6907eaac741279f16"
+    },
+    {
+      "name": "telerop/experiments.py",
+      "size": 3127,
+      "sha256": "0910970a1c69149e35e77642200a9d5b18104467fb08f1f2743ade82abb72af5"
+    },
+    {
+      "name": "telerop/fedavg.py",
+      "size": 3024,
+      "sha256": "5e34f83be5800bf1a950f88d2235ebd797bbe44a4804b010c72d81b632e9abad"
+    },
+    {
+      "name": "telerop/landmarking.py",
+      "size": 3843,
+      "sha256": "5856e28acf6d50e0cfc31b8e329b415ad08aaa74245f64eae080364fec5ea2fb"
+    },
+    {
+      "name": "telerop/language.py",
+      "size": 2963,
+      "sha256": "028fe1cfe17694ac59f17c534cda59899d2eb9cd241a37ad7119a9e066eb2527"
+    },
+    {
+      "name": "telerop/lexicon.py",
+      "size": 3699,
+      "sha256": "281dd8c299250070cdc343408f3fb284530c30d3797a87f6408241aa45df1cf4"
+    },
+    {
+      "name": "telerop/measurements.py",
+      "size": 4370,
+      "sha256": "80183090e18c818a284f67890b34182de99fe8787d742811affaef0e75eb5a0c"
+    },
+    {
+      "name": "telerop/native_fundus.py",
+      "size": 10408,
+      "sha256": "a78441b80491f9b09da88e839b2847a188c3068ef7ac4e2342804b41c5976381"
+    },
+    {
+      "name": "telerop/objective.py",
+      "size": 4489,
+      "sha256": "6116a483af697c05e38a84a54424186a9bc333418242f23b6a25b0a76687ecfa"
+    },
+    {
+      "name": "telerop/operations.py",
+      "size": 3317,
+      "sha256": "d4e6ea3b7f4c8ede9f6da5884f3b4b6cf7c93c5af49b33631c0895a76e746901"
+    },
+    {
+      "name": "telerop/photometry.py",
+      "size": 6290,
+      "sha256": "696a0693935c854d18eeaf2a821394bfc142a57009c6e1e2451c2ce98745661c"
+    },
+    {
+      "name": "telerop/private_step.py",
+      "size": 3830,
+      "sha256": "ecf9c44aa965acf2ec36f28a3591cd00a923b27d660eacaa3d42f0d06679ce61"
+    },
+    {
+      "name": "telerop/provenance.py",
+      "size": 7858,
+      "sha256": "ccaf698aba05faf9256ba32778929f007a5c78c1ec4bc35a64283fd73912b57d"
+    },
+    {
+      "name": "telerop/pruning_path.py",
+      "size": 4156,
+      "sha256": "ef3302de3e70361c41f5c6b1d75102539c68108af8a828159eec9ca38f9fb606"
+    },
+    {
+      "name": "telerop/retina.py",
+      "size": 6022,
+      "sha256": "06ea4e3d0e9a0ad4e7b3ab872490bb6a574c8099cd8ef1a15736a1f0e24b3eac"
+    },
+    {
+      "name": "telerop/round_guard.py",
+      "size": 3227,
+      "sha256": "b30539abdf0a79ef39f777d11109170a4573581a88897c044a988ed754bb43a6"
+    },
+    {
+      "name": "telerop/rounds.py",
+      "size": 7957,
+      "sha256": "7ae52fc3e491374213540ff9e3ddfec9d98929d0b18119aebeb929ec6bde4514"
+    },
+    {
+      "name": "telerop/screen.py",
+      "size": 2434,
+      "sha256": "5f29a601324737d6a18d2028cd092f4b847a3e35897af764b7ddc01d0a78dcd9"
+    },
+    {
+      "name": "telerop/settings.py",
+      "size": 5306,
+      "sha256": "f9b6d6d067eeb415520b5c122e11052b064ecb4e9cfeab8859577e4d6e800756"
+    },
+    {
+      "name": "telerop/site_roster.py",
+      "size": 2466,
+      "sha256": "39537a93396b737aa963b9124119911eea9a26a5d0ccf3bb0096c953cb6a610e"
+    },
+    {
+      "name": "telerop/storage.py",
+      "size": 4481,
+      "sha256": "9c8b38dacb05f08d843828d381c9eee266835095fce0197efd2e87c840a741eb"
+    },
+    {
+      "name": "telerop/teacher_cohort.py",
+      "size": 8032,
+      "sha256": "1b81566285c2118a3b0f0ea9f841274ad5d4dcef5ead1488c417ef3f078a220d"
+    },
+    {
+      "name": "telerop/vascular_tensor.py",
+      "size": 1358,
+      "sha256": "2cfa42c5f28e19ed8b5758e63815f8c0f80e3e782166e952877771b04ceeed6f"
+    },
+    {
+      "name": "telerop/vascular_types.py",
+      "size": 3249,
+      "sha256": "34c3f8628ce5ae0845e8f80470431f421bdfadcf9c3550a5ea779086f4d626ec"
+    },
+    {
+      "name": "telerop/vocabulary_review.py",
+      "size": 5841,
+      "sha256": "ac330b7b8f0651f14de9b159d3c003473af6c1127ddf380dc65a6c6598a97c99"
+    },
+    {
+      "name": "verification_report.json",
+      "size": 2065,
+      "sha256": "10bf42b220ba5fc4c5d6b10b617f90619468c980ddc7db7b3222e6f799595675"
+    }
+  ]
+}

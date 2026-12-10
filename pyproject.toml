@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telerop-vlf"
+version = "0.1.0"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["telerop"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.black]
+line-length = 105
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 105
+target-version = "py310"
+
+[tool.isort]
+profile = "black"
+line_length = 105
+
+[tool.mypy]
+strict = true
+ignore_missing_imports = true

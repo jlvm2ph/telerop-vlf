@@ -1,0 +1,53 @@
+imaging:
+  size: 512
+  flip: 0.5
+  rotation: 15.0
+  jitter: 0.1
+network:
+  widths: [64, 128, 256, 512]
+  depths: [2, 4, 6, 4]
+  encoder_heads: 8
+  head_width: 64
+  embedding: 768
+  fusion_layers: 6
+  decoder_layers: 12
+  vocabulary: 2500
+  language_heads: 8
+  projection_width: 64
+  expansion: 1
+  decoder_ffn: 448
+  vessel_width: 16
+  sequence_limit: 96
+  factorized: true
+  geometry: true
+learning:
+  rounds: 200
+  local_epochs: 5
+  batch_size: 16
+  rate: 0.0001
+  decay: 0.01
+  betas: [0.9, 0.999]
+  adam_epsilon: 0.00000001
+  patience: 20
+  momentum: 0.9
+  server_rate: 1.0
+  temperature: 4.0
+  distillation: 0.5
+  soft_targets: 0.5
+  features: 0.3
+  maps: 0.2
+  dice: 1.0
+  seed: 317
+privacy:
+  bound: 1.0
+  noise: 0.8
+  delta: 0.00001
+  epsilon: 1.8
+  quality_epsilon: 0.1
+  quality_noise: 0.05
+  summary_noise: 1.0
+  adaptive: true
+  shares: true
+  quantization: 1000000
+  calibration: true
+  weighted: true

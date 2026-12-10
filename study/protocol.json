@@ -1,0 +1,99 @@
+{
+  "title": "TeleROP-VLF: Federated Vision-Language Model on Wearable Devices for Explainable Retinopathy of Prematurity Vascular Geometrical Feature Screening",
+  "doi": "10.1109/TCE.2026.3663927",
+  "venue": "IEEE Transactions on Consumer Electronics",
+  "paper_file": "TeleROP-VLF_Federated_Vision-Language_Model_on_Wearable_Devices_for_Explainable_Retinopathy_of_Prematurity_Vascular_Geometrical_Feature_Screening.pdf",
+  "source": "Supplied accepted manuscript, pages 1–13. No supplementary files identified alongside the article. No official implementation identified.",
+  "project_package": "telerop",
+  "domain": "Federated multimodal analysis of neonatal retinal photographs",
+  "training_system": "Python 3.10, PyTorch 2.1.0, CUDA 12.1, five 80 GB A100 devices, one per site; approximately 48 hours per run. Storage and training dtype unreported.",
+  "internal": {
+    "sites": [
+      "NICU-A",
+      "NICU-B",
+      "NICU-C",
+      "NICU-D",
+      "NICU-E"
+    ],
+    "patients": 2847,
+    "images": 18392,
+    "annotated_masks": 892,
+    "availability": "Restricted. License and distribution endpoint undisclosed.",
+    "table_II_reference": {
+      "NICU-A": {
+        "patients": 782,
+        "images": 5124,
+        "device": "RetCam-3"
+      },
+      "NICU-B": {
+        "patients": 654,
+        "images": 4287,
+        "device": "Phoenix"
+      },
+      "NICU-C": {
+        "patients": 521,
+        "images": 3456,
+        "device": "RetCam-3"
+      },
+      "NICU-D": {
+        "patients": 468,
+        "images": 2891,
+        "device": "Pictor"
+      },
+      "NICU-E": {
+        "patients": 422,
+        "images": 2634,
+        "device": "Phoenix"
+      }
+    }
+  },
+  "external": {
+    "sites": [
+      "NICU-F",
+      "NICU-G"
+    ],
+    "patients": 143,
+    "images": 348,
+    "availability": "Restricted. Independent evaluation only.",
+    "section_V_A_reference": {
+      "NICU-F": {
+        "patients": 78,
+        "images": 186
+      },
+      "NICU-G": {
+        "patients": 65,
+        "images": 162
+      }
+    }
+  },
+  "teacher": "BLIP-2 ViT-G/14 tuned on 50,000 EyePACS and Messidor-2 images. Image list, adaptation weights and mapping to student responses unavailable.",
+  "vocabulary": "2,100 domain terms selected from 5,000 reports and 400 general terms. Clinical lexicon, token IDs, BPE merges and clinician review unavailable.",
+  "protocol_limits": [
+    "Table I counts 24 encoder layers; III.B specifies 16 convolution blocks across four stages. The breakdown of additional attention layers is unspecified.",
+    "III.C specifies a Poisson mechanism. Equation 9 uses realized batch size; the implementation uses fixed expected size for the privacy-accounted update.",
+    "Table III lists sigma 0.8 and 200 rounds, IV.C says cosine annealing for 200 epochs. The schedule is indexed by communication round.",
+    "Quality score release and sanitized norm releases must enter composition. A nominal noise multiplier does not establish the reported epsilon.",
+    "No tissue images, clinical reports, patient records or expert ratings are distributed."
+  ],
+  "teacher_input_sources": {
+    "EyePACS": {
+      "format": "Kaggle 2015 trainLabels.csv and extracted JPEG files; ungraded JPEG files separately supplied",
+      "label": "Image-level DR grade 0–4 for rows with source grades",
+      "group": "Source subject; left and right recorded in the image identifier"
+    },
+    "Messidor-2": {
+      "format": "ADCIS examination pairing sheet with PNG originals and JPEG extension",
+      "published_examinations": 874,
+      "published_photographs": 1748,
+      "label": "Official pairing sheet has no DR reference grade",
+      "group": "Examination, not necessarily a unique person across independent examinations"
+    },
+    "selection": "Candidate files are unassigned unless an explicit adaptation/validation roster selects them. The original 50,000-file roster is unknown."
+  },
+  "paper_sections": {
+    "title_and_venue": "Title page",
+    "method": "I and III",
+    "datasets": "IV.A and V.A",
+    "training": "IV.C and Table III"
+  }
+}

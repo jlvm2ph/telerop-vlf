@@ -1,0 +1,7 @@
+torch==2.1.0
+numpy==1.26.4
+scipy==1.11.4
+Pillow==10.4.0
+omegaconf==2.3.0
+xlrd==2.0.2
+openpyxl==3.1.5

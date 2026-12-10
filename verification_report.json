@@ -1,0 +1,59 @@
+{
+  "paper_doi": "10.1109/TCE.2026.3663927",
+  "method_mapping": {
+    "scope": "Manuscript digest and the file, qualified symbol and source line for every reference in claim_to_code.json.",
+    "items": 34,
+    "references": 107
+  },
+  "teacher_sources": {
+    "eyepacs": {
+      "provider_page": {
+        "reference": "dataset_urls.txt, line 1",
+        "scope": "Kaggle 2015 competition page title and destination."
+      },
+      "grading_table": {
+        "source": "Published competition-solution archive copy of trainLabels.csv.",
+        "method": "Compared every identifier and DR grade from the project reader with a separate CSV read. Grouped the laterality suffixes independently and found both eyes for every subject.",
+        "images": 35126,
+        "bilateral_pairs": 17563,
+        "dr_grade_counts": {
+          "0": 25810,
+          "1": 2443,
+          "2": 5292,
+          "3": 873,
+          "4": 708
+        },
+        "sha256": "1dd6600d01dd0ff1e42ce840ffa501ae32b346745ff4c4f9296e62a2e9632f88"
+      }
+    },
+    "messidor_2": {
+      "provider_page": {
+        "reference": "dataset_urls.txt, line 2",
+        "scope": "ADCIS describes 874 bilateral examinations, 1,748 images in PNG and JPEG format, and a pairing table without reference DR grades."
+      }
+    }
+  },
+  "implementation": {
+    "entrypoint": {
+      "command": "python -m telerop --help"
+    },
+    "training_state_io": {
+      "scope": "Constructed the network from study/screening.yaml, saved its initial state and strictly loaded a second instance. All entries matched elementwise.",
+      "parameters": 87449537,
+      "state_entries": 547
+    },
+    "source_quality": {
+      "tools": [
+        "ruff check",
+        "black --check",
+        "isort --check-only",
+        "mypy --strict"
+      ],
+      "package": "telerop",
+      "files": 43,
+      "logical_lines": 4131,
+      "content_lines": 4936,
+      "content_lines_definition": "Physical Python lines containing a name, number or string token. Logical lines count completed Python statements."
+    }
+  }
+}

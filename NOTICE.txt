@@ -1,0 +1,7 @@
+Scientific source
+
+TeleROP-VLF: Federated Vision-Language Model on Wearable Devices for Explainable Retinopathy of Prematurity Vascular Geometrical Feature Screening. IEEE Transactions on Consumer Electronics. DOI 10.1109/TCE.2026.3663927. Manuscript copyright © 2026 IEEE. The article and its figures are not redistributed in this project.
+
+Third-party components
+
+PyTorch, NumPy, SciPy, Pillow, OmegaConf, xlrd and openpyxl are installed as external packages. Their package distributions retain their upstream copyrights and license files. No upstream implementation, clinical corpus, model weights or fundus images are vendored. Rights in EyePACS and Messidor-2 remain with their respective providers. The official access pages appear in dataset_urls.txt. Distribution of new project code is subject to the rights holder's chosen terms; no license grant on behalf of the paper authors is implied.

@@ -1,0 +1,850 @@
+{
+  "paper_doi": "10.1109/TCE.2026.3663927",
+  "source": "Supplied accepted manuscript. Locators reference article page numbers. See study/protocol.json for metadata.",
+  "items": [
+    {
+      "id": "E01",
+      "location": "III.A, p. 3, Eq. 1",
+      "statement": "Uniform site objective constrained by privacy, parameter count, latency, memory and clinical alignment.",
+      "qualification": "All participating sites train each round. Optimization is the paper's iterative construction and feasibility review, not a general constrained optimizer. Numeric limits come from measured candidates and caller-supplied design criteria.",
+      "code": [
+        {
+          "file": "telerop/design_limits.py",
+          "symbol": "feasibility",
+          "line": 74
+        },
+        {
+          "file": "telerop/design_limits.py",
+          "symbol": "select_candidate",
+          "line": 100
+        },
+        {
+          "file": "telerop/rounds.py",
+          "symbol": "federation_round",
+          "line": 206
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "location": "III.B.1, p. 3, Eq. 2",
+      "statement": "Hierarchical depthwise and pointwise convolutions, residual attention and feed-forward updates.",
+      "qualification": "Four stages, widths 64/128/256/512 and 2/4/6/4 convolutional blocks. Each stage has one attention and one feed-forward residual unit; the manuscript does not itemize the 24 encoder layers of Table I.",
+      "code": [
+        {
+          "file": "telerop/retina.py",
+          "symbol": "RetinalStage",
+          "line": 36
+        },
+        {
+          "file": "telerop/retina.py",
+          "symbol": "RetinalEncoder",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "location": "III.B.1, p. 3, Eq. 3",
+      "statement": "Positive ELU kernel contraction normalized per query, eight heads of width 64.",
+      "qualification": "Positive denominator floor and internal FP32 contractions are engineering choices.",
+      "code": [
+        {
+          "file": "telerop/retina.py",
+          "symbol": "KernelHeads",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "location": "III.B.1, p. 4, Eq. 4",
+      "statement": "Rank channel and head groups by parameter L1 norm times accumulated gradient L2 norm.",
+      "qualification": "Physical removal of encoder attention heads and feed-forward channels. Original pruning path, group inventory, thresholds and measured validation candidates were not released. Pruning thresholds are separate from the 0.15 explanation threshold.",
+      "code": [
+        {
+          "file": "telerop/compression.py",
+          "symbol": "group_importance",
+          "line": 13
+        },
+        {
+          "file": "telerop/pruning_path.py",
+          "symbol": "calibration_window",
+          "line": 57
+        },
+        {
+          "file": "telerop/pruning_path.py",
+          "symbol": "narrow_iteratively",
+          "line": 87
+        },
+        {
+          "file": "telerop/pruning_path.py",
+          "symbol": "compose_selection",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "location": "III.B.2, p. 4, Eq. 5",
+      "statement": "Visual queries attend to language keys and values.",
+      "qualification": "Full-width scaled dot products implement the unfactorized comparison.",
+      "code": [
+        {
+          "file": "telerop/language.py",
+          "symbol": "Fusion",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "location": "III.B.2, p. 4, Eq. 6",
+      "statement": "Elementwise product of separately normalized spatial and channel attention matrices multiplies language values.",
+      "qualification": "Independent learned projections use a 64-wide subspace by engineering choice. No extra normalization of the product.",
+      "code": [
+        {
+          "file": "telerop/language.py",
+          "symbol": "Fusion.forward",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "location": "III.B.3, p. 4, Eq. 7",
+      "statement": "Position and word embeddings, causal self-attention and cross-attention over fused retinal features.",
+      "qualification": "Training uses shifted clinical reports. The sealed 2,500-entry lexicon, 5,000 reports, review decisions and original BPE merges are missing.",
+      "code": [
+        {
+          "file": "telerop/language.py",
+          "symbol": "ReportDecoder",
+          "line": 44
+        },
+        {
+          "file": "telerop/lexicon.py",
+          "symbol": "ClinicalLexicon",
+          "line": 47
+        },
+        {
+          "file": "telerop/vocabulary_review.py",
+          "symbol": "build_reviewed",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "location": "III.B.4, p. 4, Eq. 8",
+      "statement": "KL teacher-to-student plus squared final visual and fusion-attention errors at weights 0.5, 0.3, 0.2; temperature 4 and overall coefficient 0.5.",
+      "qualification": "Response target is the binary referral distribution, an engineering choice. Squared feature/map norms are summed per sample without temperature-squared rescaling. A supplied adapter must align features, maps and response classes.",
+      "code": [
+        {
+          "file": "telerop/objective.py",
+          "symbol": "distillation_terms",
+          "line": 68
+        },
+        {
+          "file": "telerop/objective.py",
+          "symbol": "objective",
+          "line": 91
+        },
+        {
+          "file": "telerop/objective.py",
+          "symbol": "RetinaTeacher",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "location": "III.C.1, pp. 4–5, Eq. 9",
+      "statement": "Clip each photograph's whole gradient and perturb its sum with Gaussian noise.",
+      "qualification": "Poisson sampling includes empty draws. Normalization uses fixed expected batch size for a defined sensitivity. The printed equation divides by the realized size. AdamW acts on the privatized gradient.",
+      "code": [
+        {
+          "file": "telerop/private_step.py",
+          "symbol": "ClippedSum",
+          "line": 42
+        },
+        {
+          "file": "telerop/private_step.py",
+          "symbol": "private_update",
+          "line": 65
+        },
+        {
+          "file": "telerop/private_step.py",
+          "symbol": "norm_summary",
+          "line": 82
+        },
+        {
+          "file": "telerop/accountant.py",
+          "symbol": "Composition",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "location": "III.C.4, p. 5, Eq. 10",
+      "statement": "Add weighted local model deltas to the global parameters.",
+      "qualification": "Equation 10 is the nonmomentum update. The main run applies Eq. 12.",
+      "code": [
+        {
+          "file": "telerop/aggregation.py",
+          "symbol": "difference",
+          "line": 28
+        },
+        {
+          "file": "telerop/aggregation.py",
+          "symbol": "direct_mean",
+          "line": 45
+        },
+        {
+          "file": "telerop/aggregation.py",
+          "symbol": "Server.advance",
+          "line": 131
+        },
+        {
+          "file": "telerop/fedavg.py",
+          "symbol": "conventional_round",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "location": "III.C.4, p. 5, Eq. 11",
+      "statement": "Weights proportional to local sample count times locally perturbed validation accuracy.",
+      "qualification": "Initial quality standard deviation 0.05 and reserved epsilon 0.1. Clamp to [0,1] and fall back to sample counts if all qualities are zero. Calibration can increase noise over the reported nominal values.",
+      "code": [
+        {
+          "file": "telerop/aggregation.py",
+          "symbol": "masses",
+          "line": 33
+        },
+        {
+          "file": "telerop/private_step.py",
+          "symbol": "private_quality",
+          "line": 100
+        },
+        {
+          "file": "telerop/accountant.py",
+          "symbol": "calibrate",
+          "line": 166
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "location": "III.C.4, p. 5, Eq. 12",
+      "statement": "Momentum update with coefficient 0.9 and a global step size.",
+      "qualification": "Server step is 1.0 by engineering choice; local optimizer learning rate is separately reported.",
+      "code": [
+        {
+          "file": "telerop/aggregation.py",
+          "symbol": "Server.advance",
+          "line": 131
+        },
+        {
+          "file": "telerop/rounds.py",
+          "symbol": "commit_round",
+          "line": 186
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "location": "III.D.1, p. 5, Eq. 13",
+      "statement": "A U-Net produces vessel probabilities through a sigmoid.",
+      "qualification": "Loss uses raw logits. Vessel probabilities inform geometry and optional masks supply supervision.",
+      "code": [
+        {
+          "file": "telerop/retina.py",
+          "symbol": "VesselPyramid",
+          "line": 100
+        },
+        {
+          "file": "telerop/screen.py",
+          "symbol": "TeleROP.forward",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "location": "III.D.1, p. 5, Eq. 14",
+      "statement": "Learned scale weights combine upsampled decoder feature maps.",
+      "qualification": "Four scale projections, bilinear interpolation and softmax mixing are engineering settings.",
+      "code": [
+        {
+          "file": "telerop/retina.py",
+          "symbol": "VesselPyramid.forward",
+          "line": 118
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "location": "III.D.1, p. 5, Eq. 15",
+      "statement": "Binary cross entropy plus weighted Dice on annotated vessel masks.",
+      "qualification": "Dice weight defaults to 1; unannotated photographs do not contribute mask loss.",
+      "code": [
+        {
+          "file": "telerop/objective.py",
+          "symbol": "segmentation_loss",
+          "line": 49
+        },
+        {
+          "file": "telerop/objective.py",
+          "symbol": "objective",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "location": "III.D.1, p. 5, Eq. 16",
+      "statement": "Dice loss is one minus twice the soft intersection divided by total foreground mass.",
+      "qualification": "Evaluation reports micro Dice and IoU using observed mask counts.",
+      "code": [
+        {
+          "file": "telerop/objective.py",
+          "symbol": "segmentation_loss",
+          "line": 49
+        },
+        {
+          "file": "telerop/agreement.py",
+          "symbol": "Overlap",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "E17",
+      "location": "III.D.2, p. 5, Eq. 17",
+      "statement": "Tortuosity is arc length divided by endpoint distance minus one.",
+      "qualification": "Undefined endpoint ratios are excluded. Formula offset is retained despite the interpretation of illustrative Table X values being ambiguous.",
+      "code": [
+        {
+          "file": "telerop/centerlines.py",
+          "symbol": "thin",
+          "line": 27
+        },
+        {
+          "file": "telerop/centerlines.py",
+          "symbol": "trace",
+          "line": 109
+        },
+        {
+          "file": "telerop/centerlines.py",
+          "symbol": "Segment",
+          "line": 80
+        },
+        {
+          "file": "telerop/centerlines.py",
+          "symbol": "zone_profiles",
+          "line": 229
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "location": "III.D.2, p. 6, Eq. 18",
+      "statement": "Mean arterial width divided by mean venous width, measured perpendicular to centerlines.",
+      "qualification": "Supplied branch labels take priority in offline morphometry. Relative caliber, topology and color scoring are engineering estimates; uncertain types and unavailable ratios remain unassigned.",
+      "code": [
+        {
+          "file": "telerop/centerlines.py",
+          "symbol": "normal_width",
+          "line": 134
+        },
+        {
+          "file": "telerop/centerlines.py",
+          "symbol": "zone_profiles",
+          "line": 229
+        },
+        {
+          "file": "telerop/vascular_types.py",
+          "symbol": "classify_branches",
+          "line": 60
+        },
+        {
+          "file": "telerop/vascular_tensor.py",
+          "symbol": "profile_vector",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "zones",
+      "location": "III.D.2, p. 6",
+      "statement": "Zone I radius twice disc–fovea distance; low-confidence distance uses 2.5 disc diameters when confidence <0.7; uncertain zone evidence weighted 50%.",
+      "qualification": "Landmark heatmaps must come from an independent detector. Zone II geometry uses disc-to-nasal-ora distance and a temporal-half-plane approximation for zone III. Unknown geometry has value and availability channels.",
+      "code": [
+        {
+          "file": "telerop/anatomy.py",
+          "symbol": "Landmarks",
+          "line": 23
+        },
+        {
+          "file": "telerop/landmarking.py",
+          "symbol": "locate",
+          "line": 89
+        },
+        {
+          "file": "telerop/photometry.py",
+          "symbol": "RetinalFrames",
+          "line": 125
+        },
+        {
+          "file": "telerop/vascular_tensor.py",
+          "symbol": "profile_vector",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "algorithm1",
+      "location": "Algorithm 1, p. 7; III.C",
+      "statement": "Round-based broadcast, site Poisson updates, adaptive bound, masked aggregate, accountant and server update.",
+      "qualification": "In-process and Gloo additive sharing over a finite field. Gloo replaces gRPC. Research transport assumes all sites participate; no dropout recovery, malicious security or independent cryptographic audit. Conservative fractional-order RDP uses log-moment interpolation; metadata and roster sizes assumed public.",
+      "code": [
+        {
+          "file": "telerop/rounds.py",
+          "symbol": "LocalTraining.run",
+          "line": 122
+        },
+        {
+          "file": "telerop/collectives.py",
+          "symbol": "distributed_round",
+          "line": 41
+        },
+        {
+          "file": "telerop/aggregation.py",
+          "symbol": "shared_mean",
+          "line": 100
+        },
+        {
+          "file": "telerop/round_guard.py",
+          "symbol": "reconcile",
+          "line": 77
+        },
+        {
+          "file": "telerop/accountant.py",
+          "symbol": "Composition",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "id": "cohort",
+      "location": "IV.A, pp. 6–7",
+      "statement": "70/15/15 patient-level splits inside sites; all visits of an infant stay in one split; external sites are held out.",
+      "qualification": "Bilinear RGB resize to 512 square, flip probability 0.5, rotation ±15 degrees and brightness/contrast ±0.1. Nearest neighbor for categorical masks. Rounding, ordering and seed are engineering choices.",
+      "code": [
+        {
+          "file": "telerop/cohort.py",
+          "symbol": "partition_patients",
+          "line": 165
+        },
+        {
+          "file": "telerop/cohort.py",
+          "symbol": "check_isolation",
+          "line": 115
+        },
+        {
+          "file": "telerop/enrollment.py",
+          "symbol": "eligible",
+          "line": 74
+        },
+        {
+          "file": "telerop/photometry.py",
+          "symbol": "Exposure",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "T01",
+      "location": "Table I, p. 3",
+      "statement": "Student embedding 768, eight encoder heads, six fusion and twelve decoder layers, 2,500 tokens and approximately 87M parameters.",
+      "qualification": "Constructed default has 87,449,537 trainable parameters. Decoder feed-forward width 448, fusion rank 64 and stage FFN expansion one are engineering choices compatible with the rounded size. Size is not evidence of weight or architecture identity. Teacher Table I has 48/1408/16/12/24/30522 and reports 324M; no matching teacher artifact supplied. The teacher source formats are supported. EyePACS grades are DR-specific and the ADCIS release provides exam pairing without reference grades; exact teacher adaptation remains unavailable.",
+      "code": [
+        {
+          "file": "telerop/settings.py",
+          "symbol": "Network",
+          "line": 44
+        },
+        {
+          "file": "telerop/screen.py",
+          "symbol": "TeleROP",
+          "line": 28
+        },
+        {
+          "file": "telerop/retina.py",
+          "symbol": "RetinalEncoder",
+          "line": 72
+        },
+        {
+          "file": "telerop/teacher_cohort.py",
+          "symbol": "teacher_inventory",
+          "line": 172
+        },
+        {
+          "file": "telerop/native_fundus.py",
+          "symbol": "eyepacs_labels",
+          "line": 46
+        },
+        {
+          "file": "telerop/native_fundus.py",
+          "symbol": "messidor_frames",
+          "line": 155
+        },
+        {
+          "file": "telerop/native_fundus.py",
+          "symbol": "prepare_public_index",
+          "line": 204
+        },
+        {
+          "file": "telerop/teacher_cohort.py",
+          "symbol": "PublicTrainingFrames",
+          "line": 96
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "location": "Table II and IV.A, pp. 6–7",
+      "statement": "Statistics for five training sites, two independent external sites and a vessel annotation subset.",
+      "qualification": "The table reports 2,847 infants and 18,392 photographs. Report counts are recomputed only from supplied data. Published per-center counts and devices are reference metadata. Observed mask references, enrollment and recorded devices are derived from the supplied roster. Missing annotations remain absent.",
+      "code": [
+        {
+          "file": "telerop/cohort.py",
+          "symbol": "describe",
+          "line": 206
+        },
+        {
+          "file": "telerop/operations.py",
+          "symbol": "cohort_report",
+          "line": 47
+        },
+        {
+          "file": "telerop/teacher_cohort.py",
+          "symbol": "teacher_inventory",
+          "line": 172
+        },
+        {
+          "file": "telerop/site_roster.py",
+          "symbol": "site_comparison",
+          "line": 32
+        },
+        {
+          "file": "telerop/cohort.py",
+          "symbol": "Photograph.parse",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "location": "Table III and IV.C, pp. 7–8",
+      "statement": "200 communication rounds, five local epochs, 16 per site, cosine learning rate, AdamW, patience 20, momentum 0.9, bound 1 and nominal noise 0.8.",
+      "qualification": "Initial learning rate 1e-4, decay 1e-2, betas 0.9/0.999 and optimizer epsilon 1e-8. Prose mentions 200 epochs; schedule uses 200 rounds. Early stopping monitors a perturbed mean of local-model validation AUROCs, not the unprotected pooled global AUROC. Direction and magnitude of this change can affect selection.",
+      "code": [
+        {
+          "file": "telerop/rounds.py",
+          "symbol": "learning_rate",
+          "line": 59
+        },
+        {
+          "file": "telerop/rounds.py",
+          "symbol": "LocalTraining.run",
+          "line": 122
+        },
+        {
+          "file": "telerop/storage.py",
+          "symbol": "Monitor",
+          "line": 61
+        },
+        {
+          "file": "telerop/accountant.py",
+          "symbol": "calibrate",
+          "line": 166
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "location": "Table IV and IV.D",
+      "statement": "Global binary treatment referral accuracy, sensitivity, specificity, precision, F1, AUROC and AUPRC.",
+      "qualification": "Target is stage ≥3 or plus at any stage. Decision threshold defaults to 0.5. Trapezoidal precision–recall area; grouped ties. Patient aggregation uses maximum across photos; image-level results also returned. Published comparator methods require externally trained scores; architecture implementations for all eight baselines were not supplied.",
+      "code": [
+        {
+          "file": "telerop/diagnostics.py",
+          "symbol": "binary_scores",
+          "line": 94
+        },
+        {
+          "file": "telerop/assessment.py",
+          "symbol": "assessment_table",
+          "line": 59
+        },
+        {
+          "file": "telerop/comparisons.py",
+          "symbol": "benchmarking",
+          "line": 162
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "location": "Table V and V.A",
+      "statement": "Per-site diagnostics and external validation in NICU-F and NICU-G.",
+      "qualification": "Unweighted means/sample SD across defined sites. External rows cannot be used by the trainer. NICU-F/G may arrive as a separate external manifest after training. The loader retains the training signature, resolves external assets relative to that manifest and checks for internal subject, photo and path overlap.",
+      "code": [
+        {
+          "file": "telerop/diagnostics.py",
+          "symbol": "regional_performance",
+          "line": 182
+        },
+        {
+          "file": "telerop/comparisons.py",
+          "symbol": "summarize_sites",
+          "line": 146
+        },
+        {
+          "file": "telerop/campaign.py",
+          "symbol": "evaluate",
+          "line": 166
+        },
+        {
+          "file": "telerop/campaign.py",
+          "symbol": "evaluation_frames",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "location": "Table VI and V.B",
+      "statement": "Component ablations including distillation, pruning, adaptive privacy, secret sharing, geometry, factorization, initialization, FedAvg and fixed noise.",
+      "qualification": "Each contrast is explicitly named. Scores, parameter differences and latency remain input dependent; unpruned topology needs matching dimensions and initial bundle. No original comparator artifacts.",
+      "code": [
+        {
+          "file": "telerop/experiments.py",
+          "symbol": "contrast",
+          "line": 68
+        },
+        {
+          "file": "telerop/fedavg.py",
+          "symbol": "conventional_round",
+          "line": 18
+        },
+        {
+          "file": "telerop/calibration.py",
+          "symbol": "prune",
+          "line": 20
+        },
+        {
+          "file": "telerop/design_limits.py",
+          "symbol": "select_candidate",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "location": "Table VII and V.C",
+      "statement": "Compare per-image runtime including geometry, peak activation memory, FLOPs and parameters on Jetson AGX Xavier.",
+      "qualification": "Analysis of supplied platform measurements. No device runtime or deployment pipeline is shipped.",
+      "code": [
+        {
+          "file": "telerop/measurements.py",
+          "symbol": "timing_table",
+          "line": 52
+        },
+        {
+          "file": "telerop/design_limits.py",
+          "symbol": "feasibility",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "location": "Table VIII and V.D",
+      "statement": "Training epsilon at delta 1e-5 and two types of measured privacy-audit outcomes.",
+      "qualification": "Model inversion and membership auditing accept externally observed outcomes. Accountant epsilon is prospective or conditional on mechanisms/sampling in the executed run; it is not the published epsilon.",
+      "code": [
+        {
+          "file": "telerop/accountant.py",
+          "symbol": "Composition",
+          "line": 73
+        },
+        {
+          "file": "telerop/budget_review.py",
+          "symbol": "compare_schedules",
+          "line": 68
+        },
+        {
+          "file": "telerop/measurements.py",
+          "symbol": "privacy_audits",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "location": "Table IX and V.E",
+      "statement": "Expert alignment, masking faithfulness, insertion/deletion AUC, clinician ratings and ordinal reliability.",
+      "qualification": "150 images for consensus, 12 unresolved exclusions, 12 raters. 80% coverage and published attribution threshold 0.15. Threshold may be re-estimated on validation. Feature-level voting, exact case match, zero baseline, thresholds, interpolation, degree of agreement and regional masking are explicitly specified engineering policies. The original masks and readers' scores are unavailable.",
+      "code": [
+        {
+          "file": "telerop/agreement.py",
+          "symbol": "consensus",
+          "line": 50
+        },
+        {
+          "file": "telerop/agreement.py",
+          "symbol": "clinical_alignment",
+          "line": 101
+        },
+        {
+          "file": "telerop/agreement.py",
+          "symbol": "perturb",
+          "line": 142
+        },
+        {
+          "file": "telerop/agreement.py",
+          "symbol": "likert",
+          "line": 175
+        },
+        {
+          "file": "telerop/calibration.py",
+          "symbol": "spatial_evaluation",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "location": "Table X, V.E and Fig. 4",
+      "statement": "Example vessel geometry, zonal tortuosity, ratio, density, maximum diameter and diagnostic interpretation.",
+      "qualification": "No numeric example from the article is substituted for a measurement; study annotations alone determine interpretation.",
+      "code": [
+        {
+          "file": "telerop/operations.py",
+          "symbol": "geometry_report",
+          "line": 27
+        },
+        {
+          "file": "telerop/centerlines.py",
+          "symbol": "zone_profiles",
+          "line": 229
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "location": "Table XI and V.F",
+      "statement": "Stage, zone and plus multiclass prediction with per-level precision, recall and F1.",
+      "qualification": "Stage 0–5, zone I–III, none/pre-plus/plus. Macro F1 averages defined classes and unavailable denominators remain null.",
+      "code": [
+        {
+          "file": "telerop/screen.py",
+          "symbol": "TeleROP",
+          "line": 28
+        },
+        {
+          "file": "telerop/diagnostics.py",
+          "symbol": "grade_table",
+          "line": 131
+        },
+        {
+          "file": "telerop/assessment.py",
+          "symbol": "assessment_table",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "location": "Table XII and V.G",
+      "statement": "First round reaching 85% or 87% accuracy, final accuracy and change per communication round.",
+      "qualification": "Threshold crossings use observed history only. Mean improvement is endpoint change per elapsed round. The reported FedAvg crossing at round 218 exceeds the 200-round main horizon; no extrapolation.",
+      "code": [
+        {
+          "file": "telerop/diagnostics.py",
+          "symbol": "observed_convergence",
+          "line": 193
+        },
+        {
+          "file": "telerop/operations.py",
+          "symbol": "convergence_report",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "location": "Figs. 1–4",
+      "statement": "Figs. 1–2 describe architecture, Fig. 3 depicts private training, Fig. 4 gives qualitative clinical cases.",
+      "qualification": "Diagrams guide implementation. No patient photographs or qualitative case reconstructions are distributed.",
+      "code": [
+        {
+          "file": "telerop/screen.py",
+          "symbol": "TeleROP",
+          "line": 28
+        },
+        {
+          "file": "telerop/collectives.py",
+          "symbol": "distributed_round",
+          "line": 41
+        },
+        {
+          "file": "telerop/operations.py",
+          "symbol": "geometry_report",
+          "line": 27
+        }
+      ]
+    }
+  ],
+  "engineering_defaults": {
+    "data": [
+      "Manifest schema and flag encoding; study-local identifiers are unique across centers.",
+      "Largest-remainder integer patient quotas, deterministic seed 317 and site-dependent shuffle.",
+      "Pixel intensities in [0,1]; no undocumented ImageNet normalization.",
+      "Optional anatomy, masks and reports are explicitly represented; missing zone context contributes zero.",
+      "Research lexicon control tokens occupy four general vocabulary slots; staged BPE rules are supplied or fit on approved text.",
+      "Clinical and public source schemas are distinct. The public index records explicit selections only; the official source table column names for left and right are supplied when needed. Missing optional patient annotation fields do not create supervision."
+    ],
+    "network": [
+      "Single scale-specific attention unit following each convolution block group.",
+      "Four U-Net scales starting at 16 channels, group norm, smooth activations, bilinear resizing, mixing weights on a simplex.",
+      "Decoder FFN width 448; stage and fusion expansion 1; eight decoder heads; fusion rank 64; maximum text length 96; no dropout.",
+      "Separate classification heads for stage, zone, plus and treatment referral. Unit-sum-of-head-loss terms, language cross entropy, and annotated segmentation are combined additively (no division by number of tasks).",
+      "Clinical morphology vector includes projected/detached centerline measures plus explicit missingness; differentiable density features connect the segmentation branch to referral training.",
+      "Unknown vessel type retains missing AVR. Minimum length 3 pixels, normal sampling step 0.25 pixel, topology/width/color heuristic and its margin are engineering choices."
+    ],
+    "optimization": [
+      "Round-indexed cosine schedule, AdamW reset on each local round, server LR 1.0, FP32. No undocumented warmup, EMA or gradient accumulation.",
+      "Poisson draws have fixed expected normalization and include empty draws. Number of updates is E × ceil(site size / batch size).",
+      "Clipped bounded norm summaries are perturbed once per round using full participation, giving the engineering adjustment C × (0.5 + bounded noisy fraction). Summary noise floor 1.0.",
+      "Quality is the perturbed fraction correct. Range clipping, positivity fallback, and a noisy local AUROC for stopping introduce additional accounted releases.",
+      "A single validation-score change is bounded by one for AUROC; its conservative noise may materially reduce early-stopping utility. Single-class local validation uses neutral 0.5 before perturbation.",
+      "Nonsecure numerical Gaussian sampler with independently seeded streams; no claim of a formally audited production sampler. Public validation metadata and model preprocessing must be accounted for independently if private.",
+      "Finite-field fixed-point share scale 1000000; runtime assumes honest participants and complete participation. Recovery charges the entire possible interrupted release."
+    ],
+    "evaluation": [
+      "Case pooling, finite-metric averaging, trapezoidal AUPRC, macro averages over defined categories, sample standard deviation across sites, 0.5 binary threshold.",
+      "Exact feature-set match for eligible reader cases, ordinal Krippendorff alpha, majority consensus with exclusion, validation ROC threshold tuning, black masking baseline, stable tie order.",
+      "Optional statistical comparisons (paired exact test and site-stratified subject bootstrap) are transparent engineering analyses; the paper does not report those intervals."
+    ],
+    "data_source_terms": [
+      "Private NICU clinical data and report corpus have no published public license or acquisition endpoint in the manuscript.",
+      "EyePACS through Kaggle under competition terms. ADCIS describes academic access for Messidor-2. No grant to redistribute either collection is assumed. Original teacher image roster and versions unknown."
+    ]
+  },
+  "manuscript_sha256": "44960357ef02f8f92d313aff35b5da48b631d4687d62afd391d24db673bb48e7"
+}

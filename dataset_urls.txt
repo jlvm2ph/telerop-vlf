@@ -1,0 +1,2 @@
+https://www.kaggle.com/competitions/diabetic-retinopathy-detection
+https://www.adcis.net/en/third-party/messidor2/
